@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamali Wed Craft | Frames Your Memories</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Georgia,serif;
+ background:#fffaf4;color:#49372b;
+}
+:root{
+ --brown:#49372b;
+ --gold:#b18a51;
+ --cream:#fffaf4;
+ --light:#f5eadc;
+}
+header{
+ position:sticky;top:0;z-index:100;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px 7%;
+ background:#fffaf4;
+ box-shadow:0 2px 15px #0000000d;
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:25px}
+nav a{
+ text-decoration:none;color:var(--brown);
+ font:14px Arial;
+}
+nav a:hover{color:var(--gold)}
+.menu-btn{display:none;font-size:26px;cursor:pointer}
+
+/* WELCOME */
+.hero{
+ min-height:600px;padding:75px 7%;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:40px;
+ overflow:hidden;position:relative;
+ background:linear-gradient(120deg,#fffaf4,#f4e5d2);
+}
+.hero-text{position:relative;z-index:2;animation:showText 1.2s ease}
+.hero-text small{
+ color:var(--gold);letter-spacing:4px;
+ font:13px Arial;text-transform:uppercase;
+}
+.hero-text h1{
+ font-size:clamp(40px,5vw,68px);
+ line-height:1.2;font-weight:normal;
+ margin:25px 0;color:var(--brown);
+}
+.hero-text h1 span{color:var(--gold);font-style:italic}
+.hero-text p{
+ font:15px/1.9 Arial;color:#806f61;
+ max-width:490px;margin-bottom:30px;
+}
+.main-btn{
+ display:inline-block;background:var(--brown);
+ color:white;text-decoration:none;
+ padding:15px 30px;border-radius:30px;
+ font:14px Arial;transition:.3s;
+}
+.main-btn:hover{background:var(--gold);transform:translateY(-4px)}
+
+.animation-card{
+ min-height:390px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+}
+/* LUXURY RECTANGLE MADE WITH LOVE FRAME */
+.love-card {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at top left, #fff7e8, transparent 45%),
+        linear-gradient(135deg, #fffdf8, #f1e1cb);
+
+    border: 4px double #bd965b;
+    border-radius: 22px 55px 22px 55px;
+
+    box-shadow:
+        0 0 0 6px #fffaf2,
+        0 0 0 8px #d4b47b,
+        0 18px 40px rgba(80, 50, 25, 0.18);
+
+    animation: loveFloat 4s ease-in-out infinite;
+}
+
+/* INNER GOLD BORDER */
+.love-card::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1.5px solid #c6a16b;
+    border-radius: 14px 42px 14px 42px;
+    pointer-events: none;
+}
+
+/* GOLD DECORATION */
+.love-card::after {
+    content: "✦                         ✦";
+    position: absolute;
+    top: 22px;
+    left: 0;
+    width: 100%;
+    color: #b18a51;
+    font-size: 23px;
+    pointer-events: none;
+}
+
+/* HEART */
+.love-icon {
+    font-size: 76px;
+    color: #b88762;
+    margin-bottom: 18px;
+    text-shadow: 0 5px 15px #b8876255;
+}
+
+/* HEADING */
+.love-card h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #65452f;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+/* SUBTITLE */
+.love-card p {
+    font-size: 13px;
+    font-weight: bold;
+    color: #9b7446;
+    letter-spacing: 4px;
+}
+
+/* FLOATING ANIMATION */
+@keyframes loveFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+.decor{
+ position:absolute;color:var(--gold);
+ animation:twinkle 2s infinite alternate;
+}
+.d1{top:8%;left:12%;font-size:30px}
+.d2{top:15%;right:12%;font-size:23px}
+.d3{bottom:10%;left:12%;font-size:25px}
+.d4{bottom:13%;right:10%;font-size:30px}
+.float-heart{
+ position:absolute;color:#c79d8c;
+ animation:floatUp 8s linear infinite;
+ opacity:0;
+}
+.h1{left:12%;bottom:0;animation-delay:0s}
+.h2{left:40%;bottom:0;animation-delay:3s}
+.h3{right:12%;bottom:0;animation-delay:5s}
+
+@keyframes showText{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+@keyframes heartBeat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.15)}
+}
+@keyframes twinkle{
+ from{opacity:.4;transform:scale(.8)}
+ to{opacity:1;transform:scale(1.2)}
+}
+@keyframes floatUp{
+ 0%{transform:translateY(0);opacity:0}
+ 20%,80%{opacity:.7}
+ 100%{transform:translateY(-500px);opacity:0}
+}
+
+/* COMMON */
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title small{
+ color:var(--gold);font:12px Arial;
+ letter-spacing:4px;text-transform:uppercase;
+}
+.section-title h2{
+ font-size:38px;font-weight:normal;
+ margin-top:12px;color:var(--brown);
+}
+.section-title p{
+ font:14px Arial;color:#88796e;margin-top:12px;
+}
+
+/* INTRO */
+.intro{text-align:center;background:white}
+.intro-heart{font-size:35px;color:var(--gold);margin:20px}
+.intro h3{font-size:24px;font-weight:normal}
+.intro p{
+ font:14px/1.8 Arial;color:#88796e;
+ max-width:650px;margin:15px auto;
+}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;margin-top:35px;
+}
+.feature{
+ background:#fffaf4;padding:25px;
+ border:1px solid #eee1d0;border-radius:12px;
+ transition:.3s;
+}
+.feature:hover{transform:translateY(-7px)}
+.feature .icon{font-size:30px;color:var(--gold)}
+.feature h3{margin:12px 0}
+.feature p{font:13px/1.7 Arial;color:#88796e}
+
+/* PRODUCTS */
+.products{background:#f8efe5}
+.category-heading{
+ font-size:25px;font-weight:normal;
+ color:var(--brown);margin:35px 0 20px;
+ border-bottom:1px solid #dfc9aa;padding-bottom:12px;
+}
+.product-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:22px;
+}
+.product-card{
+ background:white;border-radius:12px;
+ overflow:hidden;box-shadow:0 5px 20px #0000000c;
+ transition:.3s;
+}
+.product-card:hover{transform:translateY(-7px)}
+.product-card img{
+ width:100%;height:235px;object-fit:cover;
+ cursor:pointer;background:#f1e7db;
+}
+.product-info{text-align:center;padding:18px}
+.product-info h3{font-size:19px;margin-bottom:12px}
+.product-info button{
+ background:var(--brown);color:white;
+ border:0;border-radius:25px;
+ padding:11px 24px;cursor:pointer;
+}
+.product-info button:hover{background:var(--gold)}
+.loading{text-align:center;padding:25px;font:14px Arial}
+
+/* ABOUT */
+.about{text-align:center;background:white}
+.about-content{
+ max-width:760px;margin:auto;
+ font:15px/2 Arial;color:#796b60;
+}
+
+/* SIZE */
+.sizes{background:#f8efe5}
+.size-table{
+ max-width:650px;margin:auto;
+ overflow-x:auto;
+}
+table{
+ width:100%;border-collapse:collapse;
+ background:white;font:13px Arial;
+}
+td,th{padding:12px;text-align:center;border:1px solid #eadcc9}
+th{background:var(--brown);color:white}
+
+/* ORDER */
+.order{background:white}
+.order-form{
+ max-width:680px;margin:auto;
+ background:#fffaf4;padding:30px;
+ border:1px solid #eee1d0;border-radius:14px;
+}
+.form-group{margin-bottom:18px}
+.form-group label{
+ display:block;font:14px Arial;
+ margin-bottom:8px;
+}
+.form-group input,.form-group select,
+.form-group textarea{
+ width:100%;padding:13px;
+ border:1px solid #ddcbb5;
+ border-radius:7px;background:white;
+ font:14px Arial;outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--gold)}
+.amount-box{
+ background:#f4e8d8;padding:17px;
+ border-radius:9px;margin:18px 0;
+ font:14px/2 Arial;
+}
+.amount-row{display:flex;justify-content:space-between}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions button{
+ padding:14px;border:0;border-radius:25px;
+ color:white;cursor:pointer;font:14px Arial;
+}
+.upi-btn{background:#287d48}
+.submit-btn{background:var(--brown)}
+.actions button:hover{opacity:.85}
+.note{font:12px/1.6 Arial;color:#88796e}
+
+/* CONTACT */
+.contact{
+ text-align:center;background:#f4e7d7;
+}
+.contact p{font:14px Arial;margin:15px}
+.whatsapp{
+ display:inline-block;background:#287d48;
+ color:white;text-decoration:none;
+ padding:14px 28px;border-radius:30px;
+ font:14px Arial;
+}
+footer{
+ background:var(--brown);color:white;
+ text-align:center;padding:28px 15px;
+ font:13px/2 Arial;
+}
+footer span{color:#e2bd82}
+
+/* IMAGE VIEW */
+.image-modal{
+ display:none;position:fixed;inset:0;
+ z-index:500;background:#000e;
+ align-items:center;justify-content:center;padding:20px;
+}
+.image-modal img{max-width:90%;max-height:85vh}
+.close-modal{
+ position:absolute;right:25px;top:15px;
+ color:white;font-size:40px;cursor:pointer;
+}
+
+@media(max-width:768px){
+ header{padding:15px 5%}
+ nav{
+  display:none;position:absolute;top:65px;left:0;
+  width:100%;background:#fffaf4;
+  flex-direction:column;text-align:center;padding:22px;
+ }
+ nav.active{display:flex}
+ .menu-btn{display:block}
+ .hero{grid-template-columns:1fr;text-align:center;padding:65px 6%}
+ .hero-text p{margin-left:auto;margin-right:auto}
+ .animation-card{min-height:350px}
+ .features{grid-template-columns:1fr}
+ .section-title h2{font-size:30px}
+ .actions{grid-template-columns:1fr}
+ .order-form{padding:20px}
+}
+/* BOLDER PREMIUM FONT */
+body {
+    font-family: Georgia, serif;
+    font-weight: 600;
+}
+
+.hero-text h1 {
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.hero-text p {
+    font-weight: 500;
+    color: #665044;
+}
+
+.section-title h2 {
+    font-weight: 700;
+}
+
+.logo {
+    font-weight: 800;
+}
+
+/* PREMIUM MADE WITH LOVE FRAME */
+.love-card {
+    position: relative;
+    width: 350px;
+    height: 390px;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at top, #fff9ed, transparent 60%),
+        linear-gradient(145deg, #fffdf8, #f3e4cf);
+
+    border: 2px solid #bd985e;
+    border-radius: 180px 180px 35px 35px;
+
+    box-shadow:
+        0 0 0 7px #fffaf2,
+        0 0 0 9px #d7b77e,
+        0 18px 45px rgba(91, 62, 32, 0.18);
+
+    animation: luxuryFloat 4s ease-in-out infinite;
+}
+
+/* INNER GOLD FRAME */
+.love-card::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid #c9a66d;
+    border-radius: 170px 170px 25px 25px;
+    pointer-events: none;
+}
+
+/* DECORATIVE CORNERS */
+.love-card::after {
+    content: "✿  ♡  ✿";
+    position: absolute;
+    top: 32px;
+    color: #bd985e;
+    font-size: 23px;
+    letter-spacing: 9px;
+}
+
+/* HEART ICON */
+.love-icon {
+    font-size: 75px;
+    color: #b88762;
+    margin-bottom: 18px;
+    text-shadow: 0 5px 15px #bd985e55;
+}
+
+/* TITLE */
+.love-card h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: bold;
+    color: #65452f;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+/* SUBTITLE */
+.love-card p {
+    font-size: 13px;
+    font-weight: bold;
+    color: #a17b4d;
+    letter-spacing: 4px;
+}
+
+@keyframes luxuryFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes luxuryFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+}
+.love-card {
+    width: 350px !important;
+    height: 350px !important;
+    border-radius: 25px 55px 25px 55px !important;
+    border: 4px double #bd965b !important;
+    background: linear-gradient(135deg, #fffaf0, #ead5b8) !important;
+    box-shadow: 0 0 0 7px #fffaf2, 0 0 0 9px #c5a16b,
+                0 20px 40px #72512d30 !important;
+}
+
+.love-card::before {
+    border-radius: 15px 42px 15px 42px !important;
+    border: 2px solid #c6a16b !important;
+}
+
+.love-card::after {
+    content: "✧  ♡  ✧" !important;
+    letter-spacing: 12px;
+    color: #b18a51;
+}
+
+.love-card h2 {
+    font-weight: 800 !important;
+    color: #65452f !important;
+}
+/* ===== KAMALI WED CRAFT PREMIUM ANIMATIONS ===== */
+
+/* Golden sparkle background */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .42;
+
+    background-image:
+        radial-gradient(circle, #c49a5a 1.3px, transparent 2px),
+        radial-gradient(circle, #e0c28e 1px, transparent 2px),
+        radial-gradient(circle, #b18a51 1.5px, transparent 2.5px);
+
+    background-size: 115px 115px, 170px 170px, 230px 230px;
+    background-position: 0 0, 45px 70px, 100px 25px;
+
+    animation: goldenSparkle 18s linear infinite;
+}
+
+.hero-text,
+.animation-card {
+    z-index: 2;
+}
+
+@keyframes goldenSparkle {
+    from {
+        background-position: 0 0, 45px 70px, 100px 25px;
+    }
+
+    to {
+        background-position: 115px 230px, 215px 410px, 330px 255px;
+    }
+}
+
+/* Heart glow */
+.float-heart,
+.decor {
+    text-shadow: 0 0 12px #d7ad78;
+}
+
+/* Button golden shine */
+.main-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.main-btn::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -75%;
+    width: 45%;
+    height: 160%;
+    transform: rotate(25deg);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff80,
+        transparent
+    );
+
+    animation: buttonShine 4.5s ease-in-out infinite;
+}
+
+@keyframes buttonShine {
+    0%, 55% {
+        left: -75%;
+    }
+
+    100% {
+        left: 140%;
+    }
+}
+
+/* Product card reveal */
+.product-card {
+    opacity: 0;
+    transform: translateY(24px) scale(.985);
+    transform-style: preserve-3d;
+    transition: opacity .65s ease,
+                transform .35s ease,
+                box-shadow .35s ease;
+}
+
+.product-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.product-card.is-visible:hover {
+    transform: translateY(-9px) perspective(900px)
+               rotateX(2deg) rotateY(-2deg);
+
+    box-shadow: 0 16px 32px #72512d20;
+}
+
+.product-card img {
+    transition: transform .55s ease, filter .55s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.045);
+    filter: saturate(1.06);
+}
+
+/* Product button animation */
+.product-info button {
+    transition: background .25s ease,
+                transform .25s ease,
+                box-shadow .25s ease;
+}
+
+.product-info button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px #b18a5140;
+}
+
+/* Feature card animation */
+.feature {
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    border-color: #d4b47b;
+    box-shadow: 0 12px 25px #72512d14;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .hero::before {
+        opacity: .25;
+    }
+
+    .product-card.is-visible:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .main-btn::after,
+    .love-card,
+    .decor,
+    .float-heart {
+        animation: none !important;
+    }
+
+    .product-card,
+    .product-card img,
+    .feature,
+    .main-btn {
+        transition: none !important;
+    }
+
+    .product-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">KAMALI <span>WED CRAFT ♡</span></div>
+ <div class="menu-btn" onclick="toggleMenu()">☰</div>
+ <nav id="navbar">
+  <a href="#home">Home</a>
+  <a href="#products">Products</a>
+  <a href="#about">About Us</a>
+  <a href="#order">Order</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<!-- WELCOME PAGE -->
+<section class="hero" id="home">
+
+ <div class="float-heart h1">♡</div>
+ <div class="float-heart h2">♥</div>
+ <div class="float-heart h3">♡</div>
+
+ <div class="hero-text">
+  <small>Personalized With Love</small>
+  <h1>Your Memories,<br><span>Beautifully Framed.</span></h1>
+  <p>
+   Turn your favourite moments into beautiful frames.
+   Wooden photo frames, acrylic photo frames and invitation cards
+   made specially for your precious occasions.
+  </p>
+  <a href="#products" class="main-btn">Explore Our Collection →</a>
+ </div>
+
+ <div class="animation-card">
+  <div class="decor d1">✦</div>
+  <div class="decor d2">♡</div>
+  <div class="decor d3">✧</div>
+  <div class="decor d4">♥</div>
+  <div class="love-card">
+   <div class="love-icon">♡</div>
+   <h2>Made With Love</h2>
+   <p>MEMORIES FOREVER</p>
+  </div>
+ </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+ <div class="section-title">
+  <small>Our Promise</small>
+  <h2>Every Picture Tells a Beautiful Story</h2>
+ </div>
+ <div class="intro-heart">♡</div>
+ <h3>Memories Forever</h3>
+ <p>
+  We create personalised frames and invitation cards
+  to make your special moments unforgettable.
+ </p>
+
+ <div class="features">
+  <div class="feature">
+   <div class="icon">♡</div>
+   <h3>Personalised Gifts</h3>
+   <p>Special designs made for your memories.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">✧</div>
+   <h3>Elegant Designs</h3>
+   <p>Beautiful products for every occasion.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">♥</div>
+   <h3>Easy Ordering</h3>
+   <p>Contact us and customise your order.</p>
+  </div>
+ </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+ <div class="section-title">
+  <small>Our Collection</small>
+  <h2>Explore Our Products</h2>
+  <p>Choose your favourite product and customise it.</p>
+ </div>
+
+ <h3 class="category-heading">Wooden Photo Frames</h3>
+ <div class="product-grid" id="woodenGrid">
+  <p class="loading">Loading products...</p>
+ </div>
+
+ <h3 class="category-heading">Acrylic Photo Frames</h3>
+ <div class="product-grid" id="acrylicGrid">
+  <p class="loading">Loading products...</p>
+ </div>
+
+ <h3 class="category-heading">Invitation Cards</h3>
+ <div class="product-grid" id="invitationGrid">
+  <p class="loading">Loading products...</p>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+ <div class="section-title">
+  <small>About Us</small>
+  <h2>Kamali Wed Craft</h2>
+ </div>
+ <div class="about-content">
+  <p>
+   Kamali Wed Craft brings your beautiful memories to life
+   through personalised wooden photo frames, acrylic photo frames
+   and invitation cards.
+  </p>
+  <p>
+   We offer custom sizes, custom designs, bulk orders
+   and gifting orders.
+  </p>
+  <br>
+  <p>
+   ✦ Crystal Clear Print Quality<br>
+   ✦ Scratch Resistant<br>
+   ✦ Waterproof<br>
+   ✦ Fade Resistant<br>
+   ✦ Custom Sizes and Designs<br>
+   ✦ Free Delivery Across Tamil Nadu
+  </p>
+ </div>
+</section>
+
+<!-- SIZE LIST -->
+<section class="sizes">
+ <div class="section-title">
+  <small>Frame Customisation</small>
+  <h2>Acrylic Frame Size List</h2>
+  <p>Compact size and price reference.</p>
+ </div>
+ <div class="size-table">
+  <table>
+   <tr><th>Size (Inches)</th><th>Size (Feet)</th><th>Price (₹)</th></tr>
+   <tr><td>12 × 8</td><td>1 × 0.67</td><td>625</td></tr>
+   <tr><td>12 × 18</td><td>1 × 1.5</td><td>1,406</td></tr>
+   <tr><td>16 × 24</td><td>1.33 × 2</td><td>2,500</td></tr>
+   <tr><td>24 × 36</td><td>2 × 3</td><td>5,625</td></tr>
+   <tr><td>24 × 48</td><td>2 × 4</td><td>7,500</td></tr>
+   <tr><td>24 × 60</td><td>2 × 5</td><td>9,375</td></tr>
+   <tr><td>36 × 36</td><td>3 × 3</td><td>8,438</td></tr>
+   <tr><td>48 × 36</td><td>4 × 3</td><td>11,250</td></tr>
+   <tr><td>72 × 36</td><td>6 × 3</td><td>16,875</td></tr>
+   <tr><td>84 × 36</td><td>7 × 3</td><td>19,688</td></tr>
+  </table>
+ </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order" id="order">
+ <div class="section-title">
+  <small>Place Your Order</small>
+  <h2>Custom Order Form</h2>
+  <p>Tell us what you would like to create.</p>
+ </div>
+
+ <form class="order-form" id="orderForm">
+
+  <div class="form-group">
+   <label>Customer Name</label>
+   <input id="customerName" type="text"
+    placeholder="Enter your name" required>
+  </div>
+
+  <div class="form-group">
+   <label>Mobile Number</label>
+   <input id="mobile" type="tel"
+    pattern="[6-9][0-9]{9}" maxlength="10"
+    placeholder="10 digit mobile number" required>
+  </div>
+
+  <div class="form-group">
+   <label>Select Product Category</label>
+   <select id="category" required>
+    <option value="">Select category</option>
+    <option>Wooden Photo Frame</option>
+    <option>Acrylic Photo Frame</option>
+    <option>Invitation Card</option>
+   </select>
+  </div>
+
+  <div class="form-group">
+   <label>Select Product</label>
+   <select id="productSelect" required>
+    <option value="">Select product</option>
+   </select>
+  </div>
+
+  <div class="form-group">
+   <label>Select Frame Size</label>
+   <select id="frameSize">
+    <option value="">Choose size</option>
+    <option>12 × 8 Inches</option>
+    <option>12 × 18 Inches</option>
+    <option>16 × 24 Inches</option>
+    <option>24 × 36 Inches</option>
+    <option>24 × 48 Inches</option>
+    <option>24 × 60 Inches</option>
+    <option>36 × 36 Inches</option>
+    <option>48 × 36 Inches</option>
+    <option>72 × 36 Inches</option>
+    <option>84 × 36 Inches</option>
+    <option>Custom Size</option>
+    <option>Not Applicable</option>
+   </select>
+  </div>
+
+  <div class="form-group">
+   <label>Custom Size / Design Details</label>
+   <input id="customSize" type="text"
+    placeholder="Enter your custom size or design">
+  </div>
+
+  <div class="form-group">
+   <label>Final Product Price (₹)</label>
+   <input id="finalPrice" type="number" min="1"
+    placeholder="Enter confirmed price" required>
+  </div>
+
+  <div class="form-group">
+   <label>Upload Photo (Optional)</label>
+   <input id="customerPhoto" type="file" accept="image/*">
+  </div>
+
+  <div class="form-group">
+   <label>Delivery Address</label>
+   <textarea id="address" rows="3"
+    placeholder="Enter full delivery address" required></textarea>
+  </div>
+
+  <div class="amount-box">
+   <div class="amount-row">
+    <span>Total Amount</span>
+    <strong id="totalText">₹0.00</strong>
+   </div>
+   <div class="amount-row">
+    <span>Full Payment (100%)</span>
+    <strong id="paymentText">₹0.00</strong>
+   </div>
+   <div class="amount-row">
+    <span>Balance</span>
+    <strong id="balanceText">₹0.00</strong>
+   </div>
+   <p class="note">Please confirm the final price with us.</p>
+  </div>
+
+  <div class="actions">
+   <button type="button" class="upi-btn" id="upiButton">
+    Pay with UPI
+   </button>
+   <button type="submit" class="submit-btn" id="submitButton">
+    Send Order on WhatsApp
+   </button>
+  </div>
+ </form>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+ <div class="section-title">
+  <small>Contact Us</small>
+  <h2>Let's Create Something Special</h2>
+ </div>
+ <p>Phone: 93441 72909</p>
+ <p>Free Delivery Across Tamil Nadu</p>
+ <a class="whatsapp" href="https://wa.me/919344172909"
+  target="_blank">Chat on WhatsApp</a>
+</section>
+
+<footer>
+ <h3>KAMALI WED CRAFT ♡</h3>
+ <p>Frames Your Memories</p>
+ <p>© 2026 Kamali Wed Craft</p>
+ <span>Made with love.</span>
+</footer>
+
+<div class="image-modal" id="imageModal" onclick="closeImage()">
+ <span class="close-modal">&times;</span>
+ <img id="modalImage" src="" alt="Product">
+</div>
+
+<script>
+const API_BASE_URL =
+ (location.hostname === "localhost" ||
+  location.hostname === "127.0.0.1")
+ ? "http://localhost:3000"
+ : location.origin;
+
+const WHATSAPP_NUMBER = "919344172909";
+
+let allProducts = [];
+
+function toggleMenu(){
+ document.getElementById("navbar").classList.toggle("active");
+}
+
+document.querySelectorAll("#navbar a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navbar").classList.remove("active");
+ });
+});
+
+function getCategory(name){
+ const n = (name || "").toLowerCase();
+
+ if(n.includes("wood")) return "wooden";
+ if(n.includes("invitation") || n.includes("card")) return "invitation";
+
+ // Existing product names that don't specify a category
+ // are shown under Acrylic by default.
+ return "acrylic";
+}
+
+function makeImageUrl(path){
+ if(!path) return "";
+ if(path.startsWith("http")) return path;
+ return API_BASE_URL + (path.startsWith("/") ? "" : "/") + path;
+}
+/* Product reveal animation */
+
+const productRevealObserver = ("IntersectionObserver" in window)
+    ? new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 })
+    : null;
+
+function revealProductCard(card) {
+    if (productRevealObserver) {
+        productRevealObserver.observe(card);
+    } else {
+        card.classList.add("is-visible");
+    }
+}
+function showProduct(product, category){
+ const grid = document.getElementById(category + "Grid");
+
+ const card = document.createElement("div");
+ card.className = "product-card";
+
+ const img = document.createElement("img");
+ img.src = makeImageUrl(product.image);
+ img.alt = product.name || "Kamali Wed Craft product";
+ img.loading = "lazy";
+ img.onclick = ()=>openImage(img.src);
+
+ const info = document.createElement("div");
+ info.className = "product-info";
+
+ const title = document.createElement("h3");
+ title.textContent = product.name || "Custom Product";
+
+ const button = document.createElement("button");
+ button.textContent = "Order Now ♡";
+ button.onclick = ()=>{
+  document.getElementById("category").value =
+   category === "wooden" ? "Wooden Photo Frame" :
+   category === "invitation" ? "Invitation Card" :
+   "Acrylic Photo Frame";
+
+  updateProductOptions();
+
+  document.getElementById("productSelect").value = product.name;
+
+  document.getElementById("order").scrollIntoView({
+   behavior:"smooth"
+  });
+ };
+
+ info.append(title,button);
+ card.append(img,info);
+ grid.appendChild(card);
+ revealProductCard(card);
+}
+
+async function loadProducts(){
+ const grids = ["woodenGrid","acrylicGrid","invitationGrid"];
+
+ grids.forEach(id=>{
+  document.getElementById(id).innerHTML =
+   "<p class='loading'>Loading products...</p>";
+ });
+
+ try{
+  const response = await fetch(API_BASE_URL + "/api/products");
+
+  if(!response.ok) throw new Error("Products API error");
+
+  allProducts = await response.json();
+
+  grids.forEach(id=>{
+   document.getElementById(id).innerHTML = "";
+  });
+
+  if(!Array.isArray(allProducts) || allProducts.length === 0){
+   grids.forEach(id=>{
+    document.getElementById(id).innerHTML =
+     "<p class='loading'>No products added yet.</p>";
+   });
+   return;
+  }
+
+  const groups = {
+   wooden:[],
+   acrylic:[],
+   invitation:[]
+  };
+
+  allProducts.forEach(product=>{
+   groups[getCategory(product.category || product.name)].push(product);
+  });
+
+  Object.keys(groups).forEach(category=>{
+   const grid = document.getElementById(category + "Grid");
+
+   if(groups[category].length === 0){
+    grid.innerHTML =
+     "<p class='loading'>Products will be updated soon.</p>";
+   }else{
+    groups[category].forEach(product=>{
+     showProduct(product,category);
+    });
+   }
+  });
+
+  updateProductOptions();
+
+ }catch(error){
+  console.error(error);
+
+  grids.forEach(id=>{
+   document.getElementById(id).innerHTML =
+    "<p class='loading'>Products could not load. Please check the server.</p>";
+  });
+ }
+}
+
+function updateProductOptions(){
+ const category = document.getElementById("category").value;
+ const select = document.getElementById("productSelect");
+
+ select.innerHTML = '<option value="">Select product</option>';
+
+ if(!category) return;
+
+ const key =
+  category === "Wooden Photo Frame" ? "wooden" :
+  category === "Invitation Card" ? "invitation" : "acrylic";
+
+ const matching = allProducts.filter(product=>
+  getCategory(product.category || product.name) === key
+ );
+
+ matching.forEach(product=>{
+  const option = document.createElement("option");
+  option.value = product.name;
+  option.textContent = product.name;
+  select.appendChild(option);
+ });
+}
+
+document.getElementById("category").addEventListener(
+ "change",updateProductOptions
+);
+
+function updateAmounts(){
+ const amount =
+  Number(document.getElementById("finalPrice").value) || 0;
+
+ document.getElementById("totalText").textContent =
+  "₹" + amount.toFixed(2);
+
+ document.getElementById("paymentText").textContent =
+  "₹" + amount.toFixed(2);
+
+ document.getElementById("balanceText").textContent =
+  "₹0.00";
+}
+
+document.getElementById("finalPrice").addEventListener(
+ "input",updateAmounts
+);
+
+function openImage(src){
+ document.getElementById("modalImage").src = src;
+ document.getElementById("imageModal").style.display = "flex";
+}
+
+function closeImage(){
+ document.getElementById("imageModal").style.display = "none";
+}
+
+async function uploadPhoto(){
+ const file = document.getElementById("customerPhoto").files[0];
+
+ if(!file) return "";
+
+ const data = new FormData();
+ data.append("photo",file);
+
+ const response = await fetch(
+  API_BASE_URL + "/api/customer-upload",
+  {method:"POST",body:data}
+ );
+
+ if(!response.ok) throw new Error("Photo upload failed");
+
+ const result = await response.json();
+ return result.path || result.photo || "";
+}
+
+/* UPI PAYMENT */
+async function payWithUPI(){
+ const form = document.getElementById("orderForm");
+
+ if(!form.reportValidity()) return;
+
+ const amount =
+  Number(document.getElementById("finalPrice").value);
+
+ if(!amount || amount <= 0){
+  alert("Enter the confirmed price first.");
+  return;
+ }
+
+ try{
+  const response = await fetch(
+   API_BASE_URL + "/api/payment-settings"
+  );
+
+  if(!response.ok) throw new Error("Payment settings unavailable");
+
+  const settings = await response.json();
+  const upiId = (settings.upiId || "").trim();
+
+  if(!upiId){
+   alert("Please configure your UPI ID in Admin Dashboard.");
+   return;
+  }
+
+  const params = new URLSearchParams({
+   pa:upiId,
+   pn:"Kamali Wed Craft",
+   am:amount.toFixed(2),
+   cu:"INR"
+  });
+
+  window.location.href = "upi://pay?" + params.toString();
+
+ }catch(error){
+  console.error(error);
+  alert("Unable to load UPI settings. Please try again.");
+ }
+}
+
+document.getElementById("upiButton").addEventListener(
+ "click",payWithUPI
+);
+
+/* ORDER SUBMISSION */
+document.getElementById("orderForm").addEventListener(
+ "submit",async function(event){
+
+  event.preventDefault();
+
+  const button = document.getElementById("submitButton");
+
+  const customerName =
+   document.getElementById("customerName").value.trim();
+
+  const mobile =
+   document.getElementById("mobile").value.trim();
+
+  const category =
+   document.getElementById("category").value;
+
+  const product =
+   document.getElementById("productSelect").value;
+
+  const frameSize =
+   document.getElementById("frameSize").value;
+
+  const customSize =
+   document.getElementById("customSize").value.trim();
+
+  const total =
+   Number(document.getElementById("finalPrice").value);
+
+  const address =
+   document.getElementById("address").value.trim();
+
+  if(!/^[6-9][0-9]{9}$/.test(mobile)){
+   alert("Enter a valid 10-digit mobile number.");
+   return;
+  }
+
+  if(!total || total <= 0){
+   alert("Enter the confirmed product price.");
+   return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try{
+   const photo = await uploadPhoto();
+
+   const orderData = {
+    customerName,
+    mobile,
+    product: category + " - " + product,
+    frameSize: customSize ?
+     frameSize + " / " + customSize : frameSize,
+    total,
+    address,
+    photo
+   };
+
+   const response = await fetch(
+    API_BASE_URL + "/api/orders",
+    {
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify(orderData)
+    }
+   );
+
+   if(!response.ok) throw new Error("Order submission failed");
+
+   const result = await response.json();
+   const orderId =
+    result.order?.id || result.id || "New Order";
+
+   const message =
+`Hello Kamali Wed Craft!
+
+I would like to place an order.
+
+Order ID: ${orderId}
+Customer Name: ${customerName}
+Mobile: ${mobile}
+Category: ${category}
+Product: ${product}
+Frame Size: ${frameSize}
+Custom Details: ${customSize}
+Final Price: ₹${total.toFixed(2)}
+Address: ${address}
+
+Please confirm my order. Thank you!`;
+
+   alert("Order submitted successfully!");
+
+   window.open(
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message),
+    "_blank"
+   );
+
+   this.reset();
+   updateAmounts();
+   updateProductOptions();
+
+  }catch(error){
+   console.error(error);
+   alert("Order could not be submitted. Please check your server.");
+  }finally{
+   button.disabled = false;
+   button.textContent = "Send Order on WhatsApp";
+  }
+ }
+);
+
+loadProducts();
+updateAmounts();
+</script>
+
+</body>
+</html>

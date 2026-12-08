@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kamali Wed Craft | Admin Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f3eb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px #00000012;
+            animation: loginAppear 0.8s ease;
+            transition: box-shadow 0.4s ease;
+        }
+
+        .login-box:hover {
+            box-shadow: 0 15px 40px #60462f25;
+        }
+
+        h1 {
+            color: #60462f;
+            text-align: center;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #827466;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #60462f;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c6ad;
+            border-radius: 7px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #806044;
+            box-shadow: 0 0 8px #80604435;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 7px;
+            background: #60462f;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #806044;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px #60462f35;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            color: #b42318;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        @keyframes loginAppear {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>Kamali Wed Craft</h1>
+
+        <p class="subtitle">Admin Dashboard Login</p>
+
+        <form id="loginForm">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                required
+                autocomplete="username"
+                placeholder="Enter username"
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                required
+                autocomplete="current-password"
+                placeholder="Enter password"
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            message.style.color = "#60462f";
+            message.textContent = "Checking login...";
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Please wait...";
+
+            try {
+
+                const response = await fetch("/api/admin/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    credentials: "include",
+
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    message.style.color = "green";
+                    message.textContent = "Login successful!";
+
+                    setTimeout(function() {
+                        window.location.href = "/dashboard.html";
+                    }, 500);
+
+                } else {
+
+                    message.style.color = "#b42318";
+
+                    message.textContent =
+                        result.message || "Invalid username or password.";
+
+                    loginButton.disabled = false;
+                    loginButton.textContent = "Login";
+
+                }
+
+            } catch (error) {
+
+                console.error("Login error:", error);
+
+                message.style.color = "#b42318";
+
+                message.textContent =
+                    "Server connection failed. Please check the backend.";
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
