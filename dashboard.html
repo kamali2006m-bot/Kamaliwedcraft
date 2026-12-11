@@ -1125,7 +1125,7 @@ async function loadPhotos() {
 
         box.innerHTML = photos.map(item => {
             const filename = typeof item === "string" ? item : item.filename;
-            const url = "/uploads/" + encodeURIComponent(filename);
+            const url = typeof item === "string" ? ("/uploads/" + encodeURIComponent(filename)) : (item.url || ("/uploads/" + encodeURIComponent(filename)));
 
             return `
                 <div style="border:1px solid #ddd;padding:10px;border-radius:8px;">
