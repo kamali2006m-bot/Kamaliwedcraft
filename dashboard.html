@@ -1165,10 +1165,19 @@ async function loadReports() {
     const box = document.getElementById("reportData");
 
     try {
-        const response = await fetch("/api/admin/reports");
+        const response = await fetch("/api/admin/reports", {
+            credentials: "include"
+        });
         if (!response.ok) throw new Error("Unable to load reports");
 
         const data = await response.json();
+
+        document.getElementById("orderCount").textContent =
+            Number(data.totalOrders || 0);
+        document.getElementById("pendingCount").textContent =
+            Number(data.pendingOrders || 0);
+        document.getElementById("salesAmount").textContent =
+            "₹" + Number(data.totalSales || 0).toLocaleString("en-IN");
 
         box.innerHTML = `
             <p>Total Orders: <b>${data.totalOrders}</b></p>
