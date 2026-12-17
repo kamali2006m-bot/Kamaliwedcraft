@@ -777,6 +777,11 @@ body {
  <div class="product-grid" id="invitationGrid">
   <p class="loading">Loading products...</p>
  </div>
+
+ <h3 class="category-heading">Glass Photo Frames</h3>
+ <div class="product-grid" id="glassGrid">
+  <p class="loading">Loading products...</p>
+ </div>
 </section>
 
 <!-- ABOUT -->
@@ -861,6 +866,7 @@ body {
     <option>Wooden Photo Frame</option>
     <option>Acrylic Photo Frame</option>
     <option>Invitation Card</option>
+    <option>Glass Photo Frame</option>
    </select>
   </div>
 
@@ -989,6 +995,7 @@ function getCategory(name){
  const n = (name || "").toLowerCase();
 
  if(n.includes("wood")) return "wooden";
+ if(n.includes("glass")) return "glass";
  if(n.includes("invitation") || n.includes("card")) return "invitation";
 
  // Existing product names that don't specify a category
@@ -1044,6 +1051,7 @@ function showProduct(product, category){
  button.onclick = ()=>{
   document.getElementById("category").value =
    category === "wooden" ? "Wooden Photo Frame" :
+   category === "glass" ? "Glass Photo Frame" :
    category === "invitation" ? "Invitation Card" :
    "Acrylic Photo Frame";
 
@@ -1063,7 +1071,7 @@ function showProduct(product, category){
 }
 
 async function loadProducts(){
- const grids = ["woodenGrid","acrylicGrid","invitationGrid"];
+ const grids = ["woodenGrid","acrylicGrid","invitationGrid","glassGrid"];
 
  grids.forEach(id=>{
   document.getElementById(id).innerHTML =
@@ -1092,7 +1100,8 @@ async function loadProducts(){
   const groups = {
    wooden:[],
    acrylic:[],
-   invitation:[]
+   invitation:[],
+   glass:[]
   };
 
   allProducts.forEach(product=>{
@@ -1134,6 +1143,7 @@ function updateProductOptions(){
 
  const key =
   category === "Wooden Photo Frame" ? "wooden" :
+  category === "Glass Photo Frame" ? "glass" :
   category === "Invitation Card" ? "invitation" : "acrylic";
 
  const matching = allProducts.filter(product=>
