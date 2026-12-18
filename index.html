@@ -234,6 +234,20 @@ section{padding:75px 7%}
 
 /* PRODUCTS */
 .products{background:#f8efe5}
+.product-filters{
+ display:flex;justify-content:center;align-items:center;
+ flex-wrap:wrap;gap:12px;margin:0 auto 38px;
+}
+.product-filter-btn{
+ background:transparent;color:var(--brown);
+ border:1px solid #dfc9aa;border-radius:30px;
+ padding:13px 28px;font:16px Arial;cursor:pointer;
+ transition:.25s;
+}
+.product-filter-btn:hover,
+.product-filter-btn.active{
+ background:var(--brown);color:white;border-color:var(--brown);
+}
 .category-heading{
  font-size:25px;font-weight:normal;
  color:var(--brown);margin:35px 0 20px;
@@ -366,6 +380,8 @@ footer span{color:#e2bd82}
  .animation-card{min-height:350px}
  .features{grid-template-columns:1fr}
  .section-title h2{font-size:30px}
+ .product-filters{gap:8px;margin-bottom:28px}
+ .product-filter-btn{padding:11px 18px;font-size:14px}
  .actions{grid-template-columns:1fr}
  .order-form{padding:20px}
 }
@@ -763,6 +779,14 @@ body {
   <p>Choose your favourite product and customise it.</p>
  </div>
 
+ <div class="product-filters" role="group" aria-label="Filter products">
+  <button type="button" class="product-filter-btn active" data-filter="all" onclick="filterProducts('all')">All</button>
+  <button type="button" class="product-filter-btn" data-filter="acrylic" onclick="filterProducts('acrylic')">Acrylic Frames</button>
+  <button type="button" class="product-filter-btn" data-filter="wooden" onclick="filterProducts('wooden')">Wooden Frames</button>
+  <button type="button" class="product-filter-btn" data-filter="glass" onclick="filterProducts('glass')">Glass Frames</button>
+  <button type="button" class="product-filter-btn" data-filter="invitation" onclick="filterProducts('invitation')">Invitation Cards</button>
+ </div>
+
  <h3 class="category-heading">Wooden Photo Frames</h3>
  <div class="product-grid" id="woodenGrid">
   <p class="loading">Loading products...</p>
@@ -782,7 +806,7 @@ body {
  <div class="product-grid" id="glassGrid">
   <p class="loading">Loading products...</p>
  </div>
- <p style="text-align:center;font:13px/1.9 Arial;color:#88796e;margin-top:18px;">
+ <p id="glassLocations" style="text-align:center;font:13px/1.9 Arial;color:#88796e;margin-top:18px;">
   <strong>Glass Frame Delivery Locations</strong><br>
   Madurai, Thirumangalam, Melur, Othakadai, Vadipatti, Sivagangai, Manamadurai, Karaikudi, Devakottai, Thiruppuvanam, Paramakudi, Emaneswaram, Kamuthi, Muthukulathur, Aruppukottai, Sivakasi, Virudhunagar and Ramanathapuram.
  </p>
@@ -1032,6 +1056,26 @@ function revealProductCard(card) {
         card.classList.add("is-visible");
     }
 }
+function filterProducts(selected){
+ const categories = ["wooden","acrylic","invitation","glass"];
+ categories.forEach(category=>{
+  const grid = document.getElementById(category + "Grid");
+  const heading = grid.previousElementSibling;
+  const visible = selected === "all" || selected === category;
+  heading.style.display = visible ? "" : "none";
+  grid.style.display = visible ? "" : "none";
+ });
+ const locations = document.getElementById("glassLocations");
+ if(locations) locations.style.display =
+  selected === "all" || selected === "glass" ? "" : "none";
+
+ document.querySelectorAll(".product-filter-btn").forEach(button=>{
+  const active = button.dataset.filter === selected;
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-pressed",active ? "true" : "false");
+ });
+}
+
 function showProduct(product, category){
  const grid = document.getElementById(category + "Grid");
 
@@ -1369,6 +1413,7 @@ Please confirm my order. Thank you!`;
 );
 
 loadProducts();
+filterProducts("all");
 updateAmounts();
 </script>
 
