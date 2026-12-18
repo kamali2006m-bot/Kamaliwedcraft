@@ -416,6 +416,29 @@ th{background:var(--brown);color:white}
  }
 }
 
+/* BUSINESS LOCATION */
+.location-map-wrap{
+ max-width:900px;margin:28px auto 0;
+ border:1px solid #eadcc9;border-radius:14px;
+ overflow:hidden;background:#fffaf4;
+}
+.location-map-wrap iframe{
+ display:block;width:100%;height:340px;border:0;
+}
+.location-address{
+ text-align:center;font:15px/1.8 Arial,sans-serif;
+ color:#796b60;margin:18px auto;
+}
+.location-directions{
+ display:inline-block;background:var(--brown);color:white;
+ text-decoration:none;padding:13px 26px;border-radius:25px;
+ font:14px Arial,sans-serif;margin:0 auto;
+}
+.location-action{text-align:center;margin-top:18px}
+@media(max-width:600px){
+ .location-map-wrap iframe{height:260px}
+}
+
 /* CONTACT */
 .contact{
  text-align:center;background:#f4e7d7;
@@ -1110,6 +1133,33 @@ body {
    </button>
   </div>
  </form>
+</section>
+
+<!-- BUSINESS LOCATION -->
+<section class="location" id="location" style="background:#fffaf4;padding:65px 7%;">
+ <div class="section-title">
+  <small>FIND US</small>
+  <h2>Our Location</h2>
+  <p>Visit Kamali Wed Craft</p>
+ </div>
+ <p class="location-address">
+  <strong>Kamali Wed Craft</strong><br>
+  Bakiya Nagar, Tiruppuvanam, Tamil Nadu 630611
+ </p>
+ <div class="location-map-wrap">
+  <iframe
+   src="https://maps.google.com/maps?q=Kamali%20Wed%20Craft%2C%20Bakiya%20Nagar%2C%20Tiruppuvanam%2C%20Tamil%20Nadu%20630611&output=embed"
+   title="Kamali Wed Craft location map"
+   loading="lazy"
+   referrerpolicy="no-referrer-when-downgrade"
+   allowfullscreen>
+  </iframe>
+ </div>
+ <div class="location-action">
+  <a class="location-directions"
+   href="https://maps.app.goo.gl/XePRrR5janovFZmf7"
+   target="_blank" rel="noopener">Get Directions on Google Maps</a>
+ </div>
 </section>
 
 <!-- CONTACT -->
