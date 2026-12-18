@@ -308,6 +308,36 @@ section{padding:75px 7%}
 .product-info button:hover{background:var(--gold)}
 .loading{text-align:center;padding:25px;font:14px Arial}
 
+/* HOW IT WORKS */
+.how-it-works{
+ background:#fffaf5;
+}
+.how-steps{
+ max-width:900px;margin:48px auto 0;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ column-gap:70px;row-gap:58px;
+}
+.how-step{min-width:0}
+.how-step-number{
+ display:block;color:#c9a96e;
+ font: bold 40px Georgia,serif;
+ letter-spacing:1px;margin-bottom:14px;
+}
+.how-step h3{
+ color:#49372b;font:26px Georgia,serif;
+ margin:0 0 10px;
+}
+.how-step p{
+ color:#88796e;font:15px/1.7 Arial,sans-serif;
+ margin:0;
+}
+@media(max-width:600px){
+ .how-steps{column-gap:22px;row-gap:36px;margin-top:34px}
+ .how-step-number{font-size:32px;margin-bottom:10px}
+ .how-step h3{font-size:20px}
+ .how-step p{font-size:13px;line-height:1.6}
+}
+
 /* ABOUT */
 .about{text-align:center;background:white}
 .about-content{
@@ -886,6 +916,36 @@ body {
   <strong>Glass Frame Delivery Locations</strong><br>
   Madurai, Thirumangalam, Melur, Othakadai, Vadipatti, Sivagangai, Manamadurai, Karaikudi, Devakottai, Thiruppuvanam, Paramakudi, Emaneswaram, Kamuthi, Muthukulathur, Aruppukottai, Sivakasi, Virudhunagar and Ramanathapuram.
  </p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+ <div class="section-title">
+  <small>HOW IT WORKS</small>
+  <h2>Four easy steps</h2>
+ </div>
+ <div class="how-steps">
+  <div class="how-step">
+   <span class="how-step-number">01</span>
+   <h3>Choose your frame</h3>
+   <p>Browse our collections and select your favourite frame, product and size.</p>
+  </div>
+  <div class="how-step">
+   <span class="how-step-number">02</span>
+   <h3>Share your photo</h3>
+   <p>Upload your photo and add any custom name, size or design details in the order form.</p>
+  </div>
+  <div class="how-step">
+   <span class="how-step-number">03</span>
+   <h3>Confirm your order</h3>
+   <p>Send your order through WhatsApp. Confirm the final price and payment with us.</p>
+  </div>
+  <div class="how-step">
+   <span class="how-step-number">04</span>
+   <h3>We create & deliver</h3>
+   <p>We prepare your customised frame with care and arrange delivery to your address.</p>
+  </div>
+ </div>
 </section>
 
 <!-- ABOUT -->
