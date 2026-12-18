@@ -35,6 +35,36 @@ nav a{
 nav a:hover{color:var(--gold)}
 .menu-btn{display:none;font-size:26px;cursor:pointer}
 
+/* MOVING COLLECTION STRIP */
+.collection-marquee{
+ background:#49372b;color:#ead7b5;
+ overflow:hidden;width:100%;padding:17px 0;
+ border-top:1px solid #b18a51;border-bottom:1px solid #b18a51;
+}
+.collection-marquee-track{
+ display:flex;width:max-content;
+ animation:collectionScroll 32s linear infinite;
+}
+.collection-marquee-group{
+ display:flex;align-items:center;flex-shrink:0;
+ white-space:nowrap;
+}
+.collection-marquee span{
+ display:inline-block;padding:0 42px;
+ font:14px Georgia,serif;letter-spacing:4px;
+ text-transform:uppercase;
+}
+.collection-marquee .marquee-star{color:#d2ad72;padding:0 5px}
+.collection-marquee:hover .collection-marquee-track{animation-play-state:paused}
+@keyframes collectionScroll{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .collection-marquee-track{animation:none}
+ .collection-marquee{overflow-x:auto}
+}
+
 /* WELCOME */
 .hero{
  min-height:600px;padding:75px 7%;
@@ -707,6 +737,32 @@ body {
   <a href="#contact">Contact</a>
  </nav>
 </header>
+
+<!-- MOVING COLLECTION STRIP -->
+<div class="collection-marquee" aria-label="Our popular frame collections">
+ <div class="collection-marquee-track">
+  <div class="collection-marquee-group">
+   <span>Wedding</span><span class="marquee-star">✦</span>
+   <span>Baby Moments</span><span class="marquee-star">✦</span>
+   <span>Devotional</span><span class="marquee-star">✦</span>
+   <span>Gifts</span><span class="marquee-star">✦</span>
+   <span>Couple Frames</span><span class="marquee-star">✦</span>
+   <span>Family Moments</span><span class="marquee-star">✦</span>
+   <span>Birthday</span><span class="marquee-star">✦</span>
+   <span>Customised Frames</span><span class="marquee-star">✦</span>
+  </div>
+  <div class="collection-marquee-group" aria-hidden="true">
+   <span>Wedding</span><span class="marquee-star">✦</span>
+   <span>Baby Moments</span><span class="marquee-star">✦</span>
+   <span>Devotional</span><span class="marquee-star">✦</span>
+   <span>Gifts</span><span class="marquee-star">✦</span>
+   <span>Couple Frames</span><span class="marquee-star">✦</span>
+   <span>Family Moments</span><span class="marquee-star">✦</span>
+   <span>Birthday</span><span class="marquee-star">✦</span>
+   <span>Customised Frames</span><span class="marquee-star">✦</span>
+  </div>
+ </div>
+</div>
 
 <!-- WELCOME PAGE -->
 <section class="hero" id="home">
