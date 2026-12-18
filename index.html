@@ -366,6 +366,26 @@ th{background:var(--brown);color:white}
 .actions button:hover{opacity:.85}
 .note{font:12px/1.6 Arial;color:#88796e}
 
+/* ORDER FORM TWO-COLUMN ARRANGEMENT */
+.order-fields{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ column-gap:22px;
+ row-gap:10px;
+}
+.order-fields .form-group{margin-bottom:8px;min-width:0}
+.order-fields .form-group--wide{grid-column:1 / -1}
+.order-fields input,.order-fields select,.order-fields textarea{
+ min-width:0;
+}
+@media(max-width:480px){
+ .order-fields{column-gap:12px;row-gap:8px}
+ .order-fields .form-group label{font-size:12px}
+ .order-fields input,.order-fields select,.order-fields textarea{
+  padding:11px 9px;font-size:13px;
+ }
+}
+
 /* CONTACT */
 .contact{
  text-align:center;background:#f4e7d7;
@@ -930,77 +950,79 @@ body {
 
  <form class="order-form" id="orderForm">
 
-  <div class="form-group">
-   <label>Customer Name</label>
-   <input id="customerName" type="text"
-    placeholder="Enter your name" required>
-  </div>
+  <div class="order-fields">
+   <div class="form-group">
+    <label>Customer Name</label>
+    <input id="customerName" type="text"
+     placeholder="Enter your name" required>
+   </div>
 
-  <div class="form-group">
-   <label>Mobile Number</label>
-   <input id="mobile" type="tel"
-    pattern="[6-9][0-9]{9}" maxlength="10"
-    placeholder="10 digit mobile number" required>
-  </div>
+   <div class="form-group">
+    <label>Mobile Number</label>
+    <input id="mobile" type="tel"
+     pattern="[6-9][0-9]{9}" maxlength="10"
+     placeholder="10 digit mobile number" required>
+   </div>
 
-  <div class="form-group">
-   <label>Select Product Category</label>
-   <select id="category" required>
-    <option value="">Select category</option>
-    <option>Wooden Photo Frame</option>
-    <option>Acrylic Photo Frame</option>
-    <option>Invitation Card</option>
-    <option>Glass Photo Frame</option>
-   </select>
-  </div>
+   <div class="form-group">
+    <label>Select Product Category</label>
+    <select id="category" required>
+     <option value="">Select category</option>
+     <option>Wooden Photo Frame</option>
+     <option>Acrylic Photo Frame</option>
+     <option>Invitation Card</option>
+     <option>Glass Photo Frame</option>
+    </select>
+   </div>
 
-  <div class="form-group">
-   <label>Select Product</label>
-   <select id="productSelect" required>
-    <option value="">Select product</option>
-   </select>
-  </div>
+   <div class="form-group">
+    <label>Select Product</label>
+    <select id="productSelect" required>
+     <option value="">Select product</option>
+    </select>
+   </div>
 
-  <div class="form-group">
-   <label>Select Frame Size</label>
-   <select id="frameSize">
-    <option value="">Choose size</option>
-    <option>12 × 8 Inches</option>
-    <option>12 × 18 Inches</option>
-    <option>16 × 24 Inches</option>
-    <option>24 × 36 Inches</option>
-    <option>24 × 48 Inches</option>
-    <option>24 × 60 Inches</option>
-    <option>36 × 36 Inches</option>
-    <option>48 × 36 Inches</option>
-    <option>72 × 36 Inches</option>
-    <option>84 × 36 Inches</option>
-    <option>Custom Size</option>
-    <option>Not Applicable</option>
-   </select>
-  </div>
+   <div class="form-group">
+    <label>Select Frame Size</label>
+    <select id="frameSize">
+     <option value="">Choose size</option>
+     <option>12 × 8 Inches</option>
+     <option>12 × 18 Inches</option>
+     <option>16 × 24 Inches</option>
+     <option>24 × 36 Inches</option>
+     <option>24 × 48 Inches</option>
+     <option>24 × 60 Inches</option>
+     <option>36 × 36 Inches</option>
+     <option>48 × 36 Inches</option>
+     <option>72 × 36 Inches</option>
+     <option>84 × 36 Inches</option>
+     <option>Custom Size</option>
+     <option>Not Applicable</option>
+    </select>
+   </div>
 
-  <div class="form-group">
-   <label>Custom Size / Design Details</label>
-   <input id="customSize" type="text"
-    placeholder="Enter your custom size or design">
-  </div>
+   <div class="form-group">
+    <label>Final Product Price (₹)</label>
+    <input id="finalPrice" type="number" min="0"
+     placeholder="Enter confirmed price (optional)">
+   </div>
 
-  <div class="form-group">
-   <label>Final Product Price (₹)</label>
-   <input id="finalPrice" type="number" min="0"
-    placeholder="Enter confirmed price (optional)">
-  </div>
+   <div class="form-group form-group--wide">
+    <label>Custom Size / Design Details</label>
+    <input id="customSize" type="text"
+     placeholder="Enter your custom size or design">
+   </div>
 
-  <div class="form-group">
-   <label>Upload Photo (Optional)</label>
-   <input id="customerPhoto" type="file" accept="image/*">
-  </div>
+   <div class="form-group form-group--wide">
+    <label>Upload Photo (Optional)</label>
+    <input id="customerPhoto" type="file" accept="image/*">
+   </div>
 
-  <div class="form-group">
-   <label>Delivery Address</label>
-   <textarea id="address" rows="3"
-    placeholder="Enter full delivery address" required></textarea>
+   <div class="form-group form-group--wide">
+    <label>Delivery Address</label>
+    <textarea id="address" rows="3"
+     placeholder="Enter full delivery address" required></textarea>
+   </div>
   </div>
 
   <div class="amount-box">
