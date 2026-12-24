@@ -270,7 +270,15 @@ main {
                 <option value="Family Acrylic Frames">Family Acrylic Frames</option>
                 <option value="Baby Acrylic Frames">Baby Acrylic Frames</option>
                 <option value="Birthday Acrylic Frames">Birthday Acrylic Frames</option>
+                <option value="Couple Acrylic Frames">Couple Acrylic Frames</option>
+                <option value="Wedding Acrylic Frames">Wedding Acrylic Frames</option>
+                <option value="Family Acrylic Frames">Family Acrylic Frames</option>
+                <option value="Baby Acrylic Frames">Baby Acrylic Frames</option>
+                <option value="Birthday Acrylic Frames">Birthday Acrylic Frames</option>
                 <option value="Customised Acrylic Frames">Customised Acrylic Frames</option>
+                <option value="Wooden Photo Frames">Wooden Photo Frames</option>
+                <option value="Glass Photo Frames">Glass Photo Frames</option>
+                <option value="Invitation Cards">Invitation Cards</option>
             </select>
 
             <label>Product Price (₹)</label>
@@ -896,7 +904,7 @@ productForm.addEventListener("submit", async function(event) {
 
     const descriptionText = document.getElementById("productDescription").value.trim();
     const collection = document.getElementById("productCollection").value;
-    const description = (collection ? "[[KWC_COLLECTION:" + collection + "]]\\n" : "") + descriptionText;
+    const description = (collection ? "[[KWC_COLLECTION:" + collection + "]]\n" : "") + descriptionText;
 
 
     if (!selectedProductImage) {
