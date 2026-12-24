@@ -1300,6 +1300,11 @@ function filterProducts(selected){
   heading.style.display = visible ? "" : "none";
   grid.style.display = visible ? "" : "none";
  });
+ const collectionCards=document.getElementById("collectionCards");
+ const collectionGallery=document.getElementById("collectionGallery");
+ if(collectionCards) collectionCards.style.display =
+  (selected === "all" || selected === "acrylic") && (!collectionGallery || collectionGallery.style.display === "none") ? "" : "none";
+ if(collectionGallery && selected !== "all" && selected !== "acrylic") collectionGallery.style.display="none";
  const locations = document.getElementById("glassLocations");
  if(locations) locations.style.display =
   selected === "all" || selected === "glass" ? "" : "none";
