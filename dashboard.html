@@ -262,6 +262,17 @@ main {
                 required
             >
 
+            <label>Acrylic Collection</label>
+            <select id="productCollection">
+                <option value="">General product (not in a collection)</option>
+                <option value="Couple Acrylic Frames">Couple Acrylic Frames</option>
+                <option value="Wedding Acrylic Frames">Wedding Acrylic Frames</option>
+                <option value="Family Acrylic Frames">Family Acrylic Frames</option>
+                <option value="Baby Acrylic Frames">Baby Acrylic Frames</option>
+                <option value="Birthday Acrylic Frames">Birthday Acrylic Frames</option>
+                <option value="Customised Acrylic Frames">Customised Acrylic Frames</option>
+            </select>
+
             <label>Product Price (₹)</label>
             <input
                 type="number"
@@ -883,7 +894,9 @@ productForm.addEventListener("submit", async function(event) {
         document.getElementById("productPrice").value
     );
 
-    const description = document.getElementById("productDescription").value.trim();
+    const descriptionText = document.getElementById("productDescription").value.trim();
+    const collection = document.getElementById("productCollection").value;
+    const description = (collection ? "[[KWC_COLLECTION:" + collection + "]]\\n" : "") + descriptionText;
 
 
     if (!selectedProductImage) {
