@@ -1092,11 +1092,29 @@ async function loadOrders() {
                 <button onclick="updateOrderStatus('${order.id}','Completed')" style="background:#2563a6;color:white;padding:9px;border:0;border-radius:5px;">Complete</button>
 
                 <button onclick="updateOrderStatus('${order.id}','Cancelled')" style="background:#b83232;color:white;padding:9px;border:0;border-radius:5px;">Cancel</button>
+
+                <button onclick="deleteOrder('${order.id}')" style="background:#8b1e1e;color:white;padding:9px 12px;border:0;border-radius:5px;margin-left:6px;">Delete Order</button>
             </div>
         `).join("");
 
     } catch (error) {
         box.innerHTML = error.message;
+    }
+}
+
+async function deleteOrder(id) {
+    if (!confirm("Are you sure you want to permanently delete this customer order? This cannot be undone.")) return;
+    try {
+        const response = await fetch("/api/admin/orders/" + encodeURIComponent(id), {
+            method: "DELETE"
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Unable to delete order.");
+        alert("Customer order deleted successfully.");
+        await loadOrders();
+        if (typeof loadReports === "function") loadReports();
+    } catch (error) {
+        alert(error.message);
     }
 }
 
