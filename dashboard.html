@@ -754,8 +754,11 @@ async function loadProducts() {
                 const collectionOptions = Array.from(collectionSelect.options)
                     .filter(option => option.value)
                     .map((option, index) => (index + 1) + ". " + option.value);
-                const currentCollectionMatch = String(product.description || "").match(/^\\[\\[KWC_COLLECTION:([^\\]]+)\\]\\]/);
-                const currentCollection = currentCollectionMatch ? currentCollectionMatch[1] : "";
+                const currentDescription = String(product.description || "");
+                const collectionPrefix = "[[KWC_COLLECTION:";
+                const collectionStart = currentDescription.startsWith(collectionPrefix) ? collectionPrefix.length : -1;
+                const collectionEnd = collectionStart >= 0 ? currentDescription.indexOf("]]", collectionStart) : -1;
+                const currentCollection = collectionEnd >= 0 ? currentDescription.slice(collectionStart, collectionEnd) : "";
                 const currentCollectionNumber = currentCollection
                     ? Array.from(collectionSelect.options).findIndex(option => option.value === currentCollection)
                     : 0;
