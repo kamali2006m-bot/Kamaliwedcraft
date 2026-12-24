@@ -922,6 +922,12 @@ body {
  </div>
 
  <h3 class="category-heading">Acrylic Photo Frames</h3>
+ <div id="collectionCards" class="product-grid" aria-label="Acrylic collections"></div>
+ <div id="collectionGallery" style="display:none;">
+  <button type="button" class="product-filter-btn" onclick="backToCollections()" style="margin:0 0 22px;">← Back to Collections</button>
+  <h3 id="collectionGalleryTitle" class="category-heading"></h3>
+  <div id="collectionGalleryGrid" class="product-grid"></div>
+ </div>
  <div class="product-grid" id="acrylicGrid">
   <p class="loading">Loading products...</p>
  </div>
@@ -1219,6 +1225,47 @@ function getCategory(name){
  return "acrylic";
 }
 
+const KWC_COLLECTIONS = ["Couple Acrylic Frames","Wedding Acrylic Frames","Family Acrylic Frames","Baby Acrylic Frames","Birthday Acrylic Frames","Customised Acrylic Frames"];
+function productCollection(product){
+ const match = String(product.description || "").match(/^\\[\\[KWC_COLLECTION:([^\\]]+)\\]\\]/);
+ return match ? match[1] : "";
+}
+function cleanProductDescription(product){
+ return String(product.description || "").replace(/^\\[\\[KWC_COLLECTION:[^\\]]+\\]\\]\\s*/, "");
+}
+function renderCollectionCards(){
+ const box=document.getElementById("collectionCards");
+ if(!box) return;
+ box.replaceChildren();
+ const acrylic=allProducts.filter(p=>getCategory(p.category || p.name)==="acrylic" && productCollection(p));
+ const present=KWC_COLLECTIONS.filter(name=>acrylic.some(p=>productCollection(p)===name));
+ if(!present.length){
+  box.innerHTML="<p class='loading'>Acrylic collections will appear here after photos are added from Admin Dashboard.</p>";
+  return;
+ }
+ present.forEach(name=>{
+  const items=acrylic.filter(p=>productCollection(p)===name);
+  const card=document.createElement("div");card.className="product-card";
+  const img=document.createElement("img");img.src=makeImageUrl(items[0].image);img.alt=name;img.loading="lazy";img.onclick=()=>openCollectionGallery(name);
+  const info=document.createElement("div");info.className="product-info";
+  const title=document.createElement("h3");title.textContent=name;
+  const button=document.createElement("button");button.textContent="View Collection ♡";button.onclick=()=>openCollectionGallery(name);
+  info.append(title,button);card.append(img,info);box.append(card);revealProductCard(card);
+ });
+}
+function openCollectionGallery(name){
+ const grid=document.getElementById("collectionGalleryGrid");grid.replaceChildren();
+ document.getElementById("collectionGalleryTitle").textContent=name;
+ document.getElementById("collectionCards").style.display="none";
+ document.getElementById("acrylicGrid").style.display="none";
+ document.getElementById("collectionGallery").style.display="";
+ allProducts.filter(p=>productCollection(p)===name).forEach(p=>showProduct(p,"acrylic",grid));
+}
+function backToCollections(){
+ document.getElementById("collectionGallery").style.display="none";
+ document.getElementById("collectionCards").style.display="";
+ document.getElementById("acrylicGrid").style.display="";
+}
 function makeImageUrl(path){
  if(!path) return "";
  if(path.startsWith("http")) return path;
@@ -1264,8 +1311,8 @@ function filterProducts(selected){
  });
 }
 
-function showProduct(product, category){
- const grid = document.getElementById(category + "Grid");
+function showProduct(product, category, targetGrid){
+ const grid = targetGrid || document.getElementById(category + "Grid");
 
  const card = document.createElement("div");
  card.className = "product-card";
@@ -1357,6 +1404,7 @@ async function loadProducts(){
    }
   });
 
+  renderCollectionCards();
   updateProductOptions();
 
  }catch(error){
