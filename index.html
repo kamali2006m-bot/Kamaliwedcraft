@@ -307,6 +307,24 @@ section{padding:75px 7%}
 }
 .product-info button:hover{background:var(--gold)}
 .loading{text-align:center;padding:25px;font:14px Arial}
+/* Compact layout for products inside a selected collection */
+#collectionGalleryGrid{
+ grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+ gap:16px;
+}
+#collectionGalleryGrid .product-card img{
+ height:155px;
+}
+#collectionGalleryGrid .product-info{padding:11px}
+#collectionGalleryGrid .product-info h3{font-size:15px;margin:0 0 9px}
+#collectionGalleryGrid .product-info button{padding:8px 17px;font-size:13px}
+@media(max-width:600px){
+ #collectionGalleryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #collectionGalleryGrid .product-card img{height:125px}
+ #collectionGalleryGrid .product-info{padding:9px 6px}
+ #collectionGalleryGrid .product-info h3{font-size:13px}
+ #collectionGalleryGrid .product-info button{padding:7px 12px;font-size:12px}
+}
 
 /* HOW IT WORKS */
 .how-it-works{
@@ -1405,7 +1423,11 @@ async function loadProducts(){
    const grid = document.getElementById(category + "Grid");
 
    if(groups[category].length === 0){
-    grid.innerHTML =
+    const hasCollections = allProducts.some(product =>
+     productCollection(product) &&
+     collectionCategory(productCollection(product)) === category
+    );
+    grid.innerHTML = hasCollections ? "" :
      "<p class='loading'>Products will be updated soon.</p>";
    }else{
     groups[category].forEach(product=>{
