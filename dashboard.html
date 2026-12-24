@@ -750,6 +750,29 @@ async function loadProducts() {
 
                 if (newDescription === null) return;
 
+                const collectionSelect = document.getElementById("productCollection");
+                const collectionOptions = Array.from(collectionSelect.options)
+                    .filter(option => option.value)
+                    .map((option, index) => (index + 1) + ". " + option.value);
+                const currentCollectionMatch = String(product.description || "").match(/^\\[\\[KWC_COLLECTION:([^\\]]+)\\]\\]/);
+                const currentCollection = currentCollectionMatch ? currentCollectionMatch[1] : "";
+                const currentCollectionNumber = currentCollection
+                    ? Array.from(collectionSelect.options).findIndex(option => option.value === currentCollection)
+                    : 0;
+                const chosenCollection = prompt(
+                    "Choose collection number (0 = General product):\\n" + collectionOptions.join("\\n"),
+                    currentCollectionNumber > 0 ? String(currentCollectionNumber) : "0"
+                );
+                if (chosenCollection === null) return;
+                const collectionNumber = Number(chosenCollection);
+                if (!Number.isInteger(collectionNumber) || collectionNumber < 0 || collectionNumber >= collectionSelect.options.length) {
+                    alert("Please enter a valid collection number.");
+                    return;
+                }
+                const selectedCollection = collectionNumber === 0 ? "" : collectionSelect.options[collectionNumber].value;
+                const cleanDescription = newDescription.replace(/^\\[\\[KWC_COLLECTION:[^\\]]+\\]\\]\\s*/i, "").trim();
+                const updatedDescription = (selectedCollection ? "[[KWC_COLLECTION:" + selectedCollection + "]]\\n" : "") + cleanDescription;
+
 
                 try {
 
@@ -771,7 +794,7 @@ async function loadProducts() {
 
                                 image: newImage.trim(),
 
-                                description: newDescription.trim()
+                                description: updatedDescription
 
                             })
 
