@@ -1225,46 +1225,44 @@ function getCategory(name){
  return "acrylic";
 }
 
-const KWC_COLLECTIONS = ["Couple Acrylic Frames","Wedding Acrylic Frames","Family Acrylic Frames","Baby Acrylic Frames","Birthday Acrylic Frames","Customised Acrylic Frames"];
+const KWC_COLLECTIONS = [["acrylic","Couple Acrylic Frames"],["acrylic","Wedding Acrylic Frames"],["acrylic","Family Acrylic Frames"],["acrylic","Baby Acrylic Frames"],["acrylic","Birthday Acrylic Frames"],["acrylic","Customised Acrylic Frames"],["wooden","Wooden Photo Frames"],["glass","Glass Photo Frames"],["invitation","Invitation Cards"]];
 function productCollection(product){
- const match = String(product.description || "").match(/^\\[\\[KWC_COLLECTION:([^\\]]+)\\]\\]/);
+ const match = String(product.description || "").match(/^\[\[KWC_COLLECTION:([^\]]+)\]\]/);
  return match ? match[1] : "";
 }
-function cleanProductDescription(product){
- return String(product.description || "").replace(/^\\[\\[KWC_COLLECTION:[^\\]]+\\]\\]\\s*/, "");
+function collectionCategory(name){
+ const found=KWC_COLLECTIONS.find(item=>item[1]===name);
+ return found ? found[0] : "acrylic";
 }
 function renderCollectionCards(){
- const box=document.getElementById("collectionCards");
- if(!box) return;
- box.replaceChildren();
- const acrylic=allProducts.filter(p=>getCategory(p.category || p.name)==="acrylic" && productCollection(p));
- const present=KWC_COLLECTIONS.filter(name=>acrylic.some(p=>productCollection(p)===name));
- if(!present.length){
-  box.innerHTML="<p class='loading'>Acrylic collections will appear here after photos are added from Admin Dashboard.</p>";
-  return;
- }
- present.forEach(name=>{
-  const items=acrylic.filter(p=>productCollection(p)===name);
-  const card=document.createElement("div");card.className="product-card";
-  const img=document.createElement("img");img.src=makeImageUrl(items[0].image);img.alt=name;img.loading="lazy";img.onclick=()=>openCollectionGallery(name);
-  const info=document.createElement("div");info.className="product-info";
-  const title=document.createElement("h3");title.textContent=name;
-  const button=document.createElement("button");button.textContent="View Collection ♡";button.onclick=()=>openCollectionGallery(name);
-  info.append(title,button);card.append(img,info);box.append(card);revealProductCard(card);
+ const grids={wooden:"woodenGrid",acrylic:"acrylicGrid",glass:"glassGrid",invitation:"invitationGrid"};
+ Object.entries(grids).forEach(([category,id])=>{
+  const grid=document.getElementById(id);
+  const tagged=allProducts.filter(p=>productCollection(p) && collectionCategory(productCollection(p))===category);
+  const names=KWC_COLLECTIONS.filter(item=>item[0]===category && tagged.some(p=>productCollection(p)===item[1]));
+  names.forEach(item=>{
+   const name=item[1], products=tagged.filter(p=>productCollection(p)===name);
+   const card=document.createElement("div");card.className="product-card";
+   const img=document.createElement("img");img.src=makeImageUrl(products[0].image);img.alt=name;img.loading="lazy";img.onclick=()=>openCollectionGallery(name);
+   const info=document.createElement("div");info.className="product-info";
+   const title=document.createElement("h3");title.textContent=name;
+   const button=document.createElement("button");button.textContent="View Collection ♡";button.onclick=()=>openCollectionGallery(name);
+   info.append(title,button);card.append(img,info);grid.append(card);revealProductCard(card);
+  });
  });
 }
 function openCollectionGallery(name){
+ const gallery=document.getElementById("collectionGallery");
  const grid=document.getElementById("collectionGalleryGrid");grid.replaceChildren();
  document.getElementById("collectionGalleryTitle").textContent=name;
- document.getElementById("collectionCards").style.display="none";
- document.getElementById("acrylicGrid").style.display="none";
- document.getElementById("collectionGallery").style.display="";
- allProducts.filter(p=>productCollection(p)===name).forEach(p=>showProduct(p,"acrylic",grid));
+ ["woodenGrid","acrylicGrid","glassGrid","invitationGrid"].forEach(id=>document.getElementById(id).style.display="none");
+ gallery.style.display="";
+ const category=collectionCategory(name);
+ allProducts.filter(p=>productCollection(p)===name).forEach(p=>showProduct(p,category,grid));
 }
 function backToCollections(){
  document.getElementById("collectionGallery").style.display="none";
- document.getElementById("collectionCards").style.display="";
- document.getElementById("acrylicGrid").style.display="";
+ filterProducts(currentProductFilter);
 }
 function makeImageUrl(path){
  if(!path) return "";
@@ -1291,7 +1289,9 @@ function revealProductCard(card) {
         card.classList.add("is-visible");
     }
 }
+let currentProductFilter="all";
 function filterProducts(selected){
+ currentProductFilter=selected;
  const categories = ["wooden","acrylic","invitation","glass"];
  categories.forEach(category=>{
   const grid = document.getElementById(category + "Grid");
@@ -1393,7 +1393,7 @@ async function loadProducts(){
   };
 
   allProducts.forEach(product=>{
-   groups[getCategory(product.category || product.name)].push(product);
+   if(!productCollection(product)) groups[getCategory(product.category || product.name)].push(product);
   });
 
   Object.keys(groups).forEach(category=>{
@@ -1409,6 +1409,7 @@ async function loadProducts(){
    }
   });
 
+  renderCollectionCards();
   renderCollectionCards();
   updateProductOptions();
 
