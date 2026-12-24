@@ -760,7 +760,7 @@ async function loadProducts() {
                     ? Array.from(collectionSelect.options).findIndex(option => option.value === currentCollection)
                     : 0;
                 const chosenCollection = prompt(
-                    "Choose collection number (0 = General product):\\n" + collectionOptions.join("\\n"),
+                    "Choose collection number (0 = General product):\n" + collectionOptions.join("\n"),
                     currentCollectionNumber > 0 ? String(currentCollectionNumber) : "0"
                 );
                 if (chosenCollection === null) return;
@@ -770,8 +770,8 @@ async function loadProducts() {
                     return;
                 }
                 const selectedCollection = collectionNumber === 0 ? "" : collectionSelect.options[collectionNumber].value;
-                const cleanDescription = newDescription.replace(/^\\[\\[KWC_COLLECTION:[^\\]]+\\]\\]\\s*/i, "").trim();
-                const updatedDescription = (selectedCollection ? "[[KWC_COLLECTION:" + selectedCollection + "]]\\n" : "") + cleanDescription;
+                const cleanDescription = newDescription.replace(/^\[\[KWC_COLLECTION:[^\]]+\]\]\s*/i, "").trim();
+                const updatedDescription = (selectedCollection ? "[[KWC_COLLECTION:" + selectedCollection + "]]\n" : "") + cleanDescription;
 
 
                 try {
