@@ -1225,7 +1225,12 @@ function getCategory(name){
  return "acrylic";
 }
 
-const KWC_COLLECTIONS = [["acrylic","Couple Acrylic Frames"],["acrylic","Wedding Acrylic Frames"],["acrylic","Family Acrylic Frames"],["acrylic","Baby Acrylic Frames"],["acrylic","Birthday Acrylic Frames"],["acrylic","Customised Acrylic Frames"],["wooden","Wooden Photo Frames"],["glass","Glass Photo Frames"],["invitation","Invitation Cards"]];
+const KWC_COLLECTIONS = [
+ ["acrylic","Couple Acrylic Frames"],["acrylic","Wedding Acrylic Frames"],["acrylic","Family Acrylic Frames"],["acrylic","Baby Acrylic Frames"],["acrylic","Birthday Acrylic Frames"],["acrylic","Customised Acrylic Frames"],
+ ["wooden","Couple Wooden Frames"],["wooden","Wedding Wooden Frames"],["wooden","Family Wooden Frames"],["wooden","Baby Wooden Frames"],["wooden","Birthday Wooden Frames"],["wooden","Customised Wooden Frames"],
+ ["glass","Couple Glass Frames"],["glass","Wedding Glass Frames"],["glass","Family Glass Frames"],["glass","Baby Glass Frames"],["glass","Birthday Glass Frames"],["glass","Flowers Glass Frames"],["glass","God Photo Glass Frames"],["glass","Customised Glass Frames"],
+ ["invitation","Wedding Invitation Cards"],["invitation","Engagement Invitation Cards"],["invitation","Birthday Invitation Cards"],["invitation","Baby Shower Invitation Cards"],["invitation","Housewarming Invitation Cards"]
+];
 function productCollection(product){
  const match = String(product.description || "").match(/^\[\[KWC_COLLECTION:([^\]]+)\]\]/);
  return match ? match[1] : "";
