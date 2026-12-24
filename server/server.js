@@ -210,6 +210,12 @@ app.get("/api/admin/orders",adminOnly,async(req,res)=>{
   }));
   res.json(result);
 });
+app.delete("/api/admin/orders/:id",adminOnly,async(req,res)=>{
+  const {data,error}=await supabase.from("orders").delete().eq("id",Number(req.params.id)).select("id").maybeSingle();
+  if(error)return res.status(500).json({message:"Unable to delete order."});
+  if(!data)return res.status(404).json({message:"Order not found."});
+  res.json({message:"Order deleted successfully."});
+});
 app.put("/api/admin/orders/:id",adminOnly,async(req,res)=>{
   if(!["Pending","Confirmed","Completed","Cancelled"].includes(req.body.status))return res.status(400).json({message:"Invalid order status."});
   const {data,error}=await supabase.from("orders").update({status:req.body.status}).eq("id",Number(req.params.id)).select().maybeSingle();
